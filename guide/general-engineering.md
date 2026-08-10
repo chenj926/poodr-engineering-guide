@@ -1,3 +1,7 @@
+---
+version: "0.1.0"
+---
+
 # General engineering guide
 
 This guide is a small operating system for software design. It applies the
@@ -57,21 +61,24 @@ the historical reason.
 Projects may choose different languages, frameworks, and deployment models, but
 they must preserve these properties:
 
-1. **Cohesive responsibility.** Split by reasons to change, not by line count or
-   fashionable layer names.
-2. **Explicit authority.** Each business invariant has one authoritative owner.
-   Replicas and caches are allowed; competing writers with different semantics
-   are not.
-3. **Small messages.** Collaborators communicate through narrow, stable roles and
-   values. Consumers do not reach through a role to manipulate its internals.
-4. **Directed dependencies.** Concrete dependencies are selected at a composition
-   boundary and passed explicitly. Domain code does not hide a service locator.
-5. **Owned state and lifecycle.** Mutable state, I/O, startup, shutdown,
+1. **P1 — Cohesive responsibility.** Split by reasons to change, not by line
+   count or fashionable layer names.
+2. **P2 — Explicit authority.** Each business invariant has one authoritative
+   owner. Replicas and caches are allowed; competing writers with different
+   semantics are not.
+3. **P3 — Small messages.** Collaborators communicate through narrow, stable
+   roles and values. Consumers do not reach through a role to manipulate its
+   internals.
+4. **P4 — Directed dependencies.** Concrete dependencies are selected at a
+   composition boundary and passed explicitly. Domain code does not hide a
+   service locator.
+5. **P5 — Owned state and lifecycle.** Mutable state, I/O, startup, shutdown,
    concurrency, and failures have named owners.
-6. **Behaviour-focused tests.** Tests exercise public messages and observable
-   outcomes. They do not freeze an arbitrary private class layout.
-7. **No pattern theatre.** A factory, adapter, repository, event, or abstraction
-   exists only when a real boundary or source of variation justifies it.
+6. **P6 — Behaviour-focused tests.** Tests exercise public messages and
+   observable outcomes. They do not freeze an arbitrary private class layout.
+7. **P7 — No pattern theatre.** A factory, adapter, repository, event, or
+   abstraction exists only when a real boundary or source of variation
+   justifies it.
 
 A project-level ACR may change the mechanism used to satisfy a primary
 constraint. It may not waive the property itself. Changing a primary constraint
@@ -83,23 +90,31 @@ These are strong defaults distilled from refactor and integration work. A projec
 may replace one through an approved, scoped ACR that preserves the primary
 constraints.
 
-- Characterize working behaviour, callers, ownership, and failure semantics
-  before changing an existing system.
-- Approve the target architecture before component designs begin a broad
+- **S1 — Characterize before change.** Characterize working behaviour, callers,
+  ownership, and failure semantics before changing an existing system.
+- **S2 — Architecture before slices.** Approve the target architecture before
+  component designs begin a broad
   refactor.
-- Preserve useful behaviour without copying mixed legacy ownership.
-- Prove real producer-to-channel-to-consumer paths; declarations alone do not
+- **S3 — Preserve behaviour, not confused ownership.** Preserve useful behaviour
+  without copying mixed legacy ownership.
+- **S4 — Prove the live path.** Prove real producer-to-channel-to-consumer paths;
+  declarations alone do not
   establish integration.
-- Make fallback and degraded operation explicit, observable, and tested. Never
+- **S5 — Expose degraded operation.** Make fallback and degraded operation
+  explicit, observable, and tested. Never
   fabricate success or silently choose between competing authorities.
-- Bound live work, retries, caches, and retained state. Define overload and
+- **S6 — Bound live work and state.** Bound live work, retries, caches, and
+  retained state. Define overload and
   terminal outcomes for accepted work.
-- Separate source data, mutable state, cache, workspace, and published evidence.
-- Match validation to the claim. Unit, integration, hardware, performance, and
-  soak evidence are not interchangeable.
-- Profile before optimizing. Compare matched workloads and reject speedups that
+- **S7 — Separate data roles.** Separate source data, mutable state, cache,
+  workspace, and published evidence.
+- **S8 — Match evidence to the claim.** Unit, integration, hardware,
+  performance, and soak evidence are not interchangeable.
+- **S9 — Measure matched workloads.** Profile before optimizing. Compare matched
+  workloads and reject speedups that
   cross an approved quality or decision boundary.
-- Cut over at an explicit authority boundary. Record rollback, then remove the
+- **S10 — Cut over one authority.** Cut over at an explicit authority boundary.
+  Record rollback, then remove the
   obsolete path once callers have moved.
 
 ## Choose the workflow before writing the design

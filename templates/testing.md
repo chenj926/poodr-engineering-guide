@@ -3,6 +3,7 @@ status: DRAFT
 owner: "[name]"
 mode: "[project-default|design-specific]"
 design: "[DESIGN-### or none]"
+guide_version: "[version]"
 architecture_revision: "[ARCH-###]"
 last_reviewed: "YYYY-MM-DD"
 ---

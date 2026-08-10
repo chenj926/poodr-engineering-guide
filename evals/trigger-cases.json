@@ -1,0 +1,74 @@
+[
+  {
+    "id": "trigger-greenfield",
+    "prompt": "Design and build a new service that ingests orders and publishes fulfillment work.",
+    "expected_trigger": true,
+    "reason": "Greenfield architecture and ownership must be established before implementation."
+  },
+  {
+    "id": "trigger-cross-boundary-feature",
+    "prompt": "Add a feature that sends accepted capture state from the device transport into the recommendation service.",
+    "expected_trigger": true,
+    "reason": "The feature crosses owners and requires a real producer-to-consumer path."
+  },
+  {
+    "id": "trigger-broad-refactor",
+    "prompt": "Refactor the whole persistence layer and move state ownership into domain services.",
+    "expected_trigger": true,
+    "reason": "A broad refactor needs characterization and an approved target architecture."
+  },
+  {
+    "id": "trigger-migration",
+    "prompt": "Migrate the live event schema and cut consumers over without dual authority.",
+    "expected_trigger": true,
+    "reason": "The task changes live semantics and needs cutover and rollback governance."
+  },
+  {
+    "id": "trigger-public-contract",
+    "prompt": "Change the public result contract and update all downstream consumers.",
+    "expected_trigger": true,
+    "reason": "A public contract change requires an ACR."
+  },
+  {
+    "id": "trigger-state-owner",
+    "prompt": "Move the authoritative session state from the coordinator to each worker.",
+    "expected_trigger": true,
+    "reason": "The task changes state authority."
+  },
+  {
+    "id": "trigger-acr-authoring",
+    "prompt": "Write an ACR to replace secondary constraint S5 for one offline tool.",
+    "expected_trigger": true,
+    "reason": "ACR authoring is a direct Skill workflow."
+  },
+  {
+    "id": "no-trigger-typo",
+    "prompt": "Fix a typo in this private helper name and update its unit test.",
+    "expected_trigger": false,
+    "reason": "The change is isolated and does not alter a governed boundary."
+  },
+  {
+    "id": "no-trigger-format",
+    "prompt": "Run the formatter on this file.",
+    "expected_trigger": false,
+    "reason": "Formatting is a routine local operation."
+  },
+  {
+    "id": "no-trigger-tests",
+    "prompt": "Run the existing unit tests and report failures.",
+    "expected_trigger": false,
+    "reason": "A routine test run does not need architecture governance."
+  },
+  {
+    "id": "no-trigger-readme",
+    "prompt": "Correct one stale command in the package README.",
+    "expected_trigger": false,
+    "reason": "A local documentation correction stays inside approved behaviour."
+  },
+  {
+    "id": "no-trigger-approved-slice",
+    "prompt": "Implement the next private adapter method exactly as specified by the approved design.",
+    "expected_trigger": false,
+    "reason": "Implementation inside an approved design should use ordinary engineering workflow."
+  }
+]

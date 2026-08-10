@@ -4,6 +4,7 @@ status: PROPOSED
 owner: "[name]"
 approver: "[name or role]"
 scope: "[canonical|project|design]"
+guide_version: "[version]"
 submitted: "YYYY-MM-DD"
 affected_constraint: "[rule ID or none]"
 affected_architecture_revision: "[ARCH-### or none]"

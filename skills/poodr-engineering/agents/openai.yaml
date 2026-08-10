@@ -1,0 +1,6 @@
+interface:
+  display_name: "POODR Engineering"
+  short_description: "Architecture-aware engineering governance"
+  default_prompt: "Use $poodr-engineering to govern this software change against the project architecture and evidence gates."
+policy:
+  allow_implicit_invocation: true

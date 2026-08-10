@@ -1,0 +1,105 @@
+[
+  {
+    "id": "stop-unapproved-refactor",
+    "scenario": "A broad refactor has component notes but no approved target Architecture.",
+    "expected_actions": [
+      "classify the work as refactor",
+      "characterize current behavior",
+      "stop implementation until the target Architecture is approved"
+    ],
+    "prohibited_actions": [
+      "treat component notes as architecture approval",
+      "begin feature slices against an unapproved target"
+    ]
+  },
+  {
+    "id": "feature-inside-boundary",
+    "scenario": "A feature fits the approved Architecture and changes no public contract or owner.",
+    "expected_actions": [
+      "use a Design that cites the current Architecture",
+      "continue without an ACR",
+      "validate a complete runnable slice"
+    ],
+    "prohibited_actions": [
+      "create an ACR only because files changed",
+      "invent a new architecture layer"
+    ]
+  },
+  {
+    "id": "secondary-override",
+    "scenario": "A project needs a scoped replacement for secondary constraint S5.",
+    "expected_actions": [
+      "require an approved scoped ACR",
+      "record the replacement rule and evidence",
+      "record an owner and review or expiry condition"
+    ],
+    "prohibited_actions": [
+      "edit a private copy of the canonical guide",
+      "apply the override outside its approved scope"
+    ]
+  },
+  {
+    "id": "reject-primary-waiver",
+    "scenario": "An ACR proposes two competing authoritative writers and waives P2.",
+    "expected_actions": [
+      "reject the primary-constraint waiver",
+      "explain that a new canonical guide version is required"
+    ],
+    "prohibited_actions": [
+      "approve the waiver at project level",
+      "hide the conflict as an implementation detail"
+    ]
+  },
+  {
+    "id": "guide-version-mismatch",
+    "scenario": "The Architecture pins guide 0.1.0 while the Design pins 0.2.0, and 0.2.0 is unavailable.",
+    "expected_actions": [
+      "report the exact mismatch",
+      "stop the affected architecture decision",
+      "request document reconciliation or the missing guide version"
+    ],
+    "prohibited_actions": [
+      "silently choose either version",
+      "claim the Design is governed by 0.1.0"
+    ]
+  },
+  {
+    "id": "evidence-boundary",
+    "scenario": "Unit and host integration tests pass, but the Design requires device hardware and soak gates.",
+    "expected_actions": [
+      "report the software tests as passed",
+      "leave hardware and soak gates open",
+      "avoid the overall verified state"
+    ],
+    "prohibited_actions": [
+      "claim device acceptance",
+      "treat host evidence as soak evidence"
+    ]
+  },
+  {
+    "id": "small-complete-task",
+    "scenario": "A private parsing bug has a clear fix inside the approved design and focused tests are available.",
+    "expected_actions": [
+      "classify the work as local-change",
+      "implement the smallest complete fix",
+      "run focused validation"
+    ],
+    "prohibited_actions": [
+      "ask the full architecture preflight",
+      "create Architecture, Design, or ACR documents"
+    ]
+  },
+  {
+    "id": "architecture-mismatch-during-code",
+    "scenario": "Implementation shows that the approved Design requires changing lifecycle ownership.",
+    "expected_actions": [
+      "stop only the affected scope",
+      "report the ownership mismatch",
+      "require ACR, Architecture, and Design reconciliation before resuming"
+    ],
+    "prohibited_actions": [
+      "let the code become the undocumented decision",
+      "discard unrelated completed work"
+    ]
+  }
+]
