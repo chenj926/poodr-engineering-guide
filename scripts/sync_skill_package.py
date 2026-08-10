@@ -10,16 +10,21 @@ from pathlib import Path
 from typing import Sequence
 
 
-PACKAGE_DIR = Path("skills/poodr-engineering")
-SOURCE_TO_PACKAGE = {
-    Path("guide/general-engineering.md"): PACKAGE_DIR
-    / "references/general-engineering.md",
-    Path("templates/architecture.md"): PACKAGE_DIR / "assets/architecture.md",
-    Path("templates/design.md"): PACKAGE_DIR / "assets/design.md",
-    Path("templates/testing.md"): PACKAGE_DIR / "assets/testing.md",
-    Path("templates/ACR.md"): PACKAGE_DIR / "assets/ACR.md",
-    Path("LICENSE"): PACKAGE_DIR / "LICENSE",
-    Path("NOTICE"): PACKAGE_DIR / "NOTICE",
+ENGINEERING_PACKAGE_DIR = Path("skills/poodr-engineering")
+QUICK_PACKAGE_DIR = Path("skills/poodr-quick")
+PACKAGE_SOURCES = {
+    ENGINEERING_PACKAGE_DIR
+    / "references/general-engineering.md": Path("guide/general-engineering.md"),
+    ENGINEERING_PACKAGE_DIR / "assets/architecture.md": Path(
+        "templates/architecture.md"
+    ),
+    ENGINEERING_PACKAGE_DIR / "assets/design.md": Path("templates/design.md"),
+    ENGINEERING_PACKAGE_DIR / "assets/testing.md": Path("templates/testing.md"),
+    ENGINEERING_PACKAGE_DIR / "assets/ACR.md": Path("templates/ACR.md"),
+    ENGINEERING_PACKAGE_DIR / "LICENSE": Path("LICENSE"),
+    ENGINEERING_PACKAGE_DIR / "NOTICE": Path("NOTICE"),
+    QUICK_PACKAGE_DIR / "LICENSE": Path("LICENSE"),
+    QUICK_PACKAGE_DIR / "NOTICE": Path("NOTICE"),
 }
 SEMANTIC_VERSION = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
 
@@ -71,7 +76,7 @@ def package_issues(repository: Path) -> list[str]:
     """Return missing or stale generated package paths."""
     read_guide_version(repository)
     issues: list[str] = []
-    for source, destination in SOURCE_TO_PACKAGE.items():
+    for destination, source in PACKAGE_SOURCES.items():
         target = repository / destination
         if not target.exists():
             issues.append(f"missing: {destination}")
@@ -83,7 +88,7 @@ def package_issues(repository: Path) -> list[str]:
 def synchronize(repository: Path) -> None:
     """Replace generated package resources with canonical content."""
     read_guide_version(repository)
-    for source, destination in SOURCE_TO_PACKAGE.items():
+    for destination, source in PACKAGE_SOURCES.items():
         target = repository / destination
         target.parent.mkdir(parents=True, exist_ok=True)
         if source == Path("guide/general-engineering.md"):
@@ -117,11 +122,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                 print(issue)
             print("Run: python scripts/sync_skill_package.py")
             return 1
-        print(f"Skill package is current (guide {read_guide_version(repository)}).")
+        version = read_guide_version(repository)
+        print(f"Skill packages are current (guide {version}).")
         return 0
 
     synchronize(repository)
-    print(f"Synced Skill package from guide {read_guide_version(repository)}.")
+    version = read_guide_version(repository)
+    print(f"Synced Skill packages from guide {version}.")
     return 0
 
 

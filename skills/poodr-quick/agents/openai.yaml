@@ -1,0 +1,6 @@
+interface:
+  display_name: "POODR Quick"
+  short_description: "Low-risk implementation inside approved boundaries"
+  default_prompt: "Use $poodr-quick to implement this isolated low-risk change with focused validation."
+policy:
+  allow_implicit_invocation: false

@@ -11,7 +11,7 @@ class SyncSkillPackageTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary_directory = tempfile.TemporaryDirectory()
         self.repository = Path(self.temporary_directory.name)
-        for source in sync.SOURCE_TO_PACKAGE:
+        for source in set(sync.PACKAGE_SOURCES.values()):
             path = self.repository / source
             path.parent.mkdir(parents=True, exist_ok=True)
             if source == Path("guide/general-engineering.md"):
@@ -35,6 +35,10 @@ class SyncSkillPackageTests(unittest.TestCase):
         ).read_text(encoding="utf-8")
         self.assertIn("../assets/design.md", packaged_guide)
         self.assertNotIn("../templates/design.md", packaged_guide)
+        quick_license = self.repository / "skills/poodr-quick/LICENSE"
+        self.assertEqual(
+            (self.repository / "LICENSE").read_bytes(), quick_license.read_bytes()
+        )
 
     def test_check_reports_stale_generated_file(self) -> None:
         sync.synchronize(self.repository)

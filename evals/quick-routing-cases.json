@@ -1,0 +1,56 @@
+[
+  {
+    "id": "quick-private-parser-bug",
+    "prompt": "Use $poodr-quick to fix this private parser bug and update its focused unit tests.",
+    "expected_route": "quick",
+    "reason": "The behavior and owner are local, and focused validation is available."
+  },
+  {
+    "id": "quick-approved-private-method",
+    "prompt": "Use $poodr-quick to implement this private adapter method exactly as specified by the approved design.",
+    "expected_route": "quick",
+    "reason": "The implementation stays inside an approved boundary and changes no public message."
+  },
+  {
+    "id": "quick-source-documentation",
+    "prompt": "Use $poodr-quick to add a NumPy docstring and explain the numerical invariant in this existing algorithm.",
+    "expected_route": "quick",
+    "reason": "The source-documentation improvement preserves behavior and ownership."
+  },
+  {
+    "id": "engineering-public-contract",
+    "prompt": "Use $poodr-quick to add a required field to the public result DTO and update its consumers.",
+    "expected_route": "engineering",
+    "reason": "A public contract change requires high-risk governance even when the code diff is small."
+  },
+  {
+    "id": "engineering-state-owner",
+    "prompt": "Use $poodr-quick to move authoritative session state from the coordinator into each worker.",
+    "expected_route": "engineering",
+    "reason": "The request changes mutable-state authority."
+  },
+  {
+    "id": "engineering-uncertain-boundary",
+    "prompt": "Use $poodr-quick to fix this behavior; I do not know which package owns the invariant.",
+    "expected_route": "engineering",
+    "reason": "Uncertain ownership prevents confirmation of the quick lane."
+  },
+  {
+    "id": "engineering-new-dependency",
+    "prompt": "Use $poodr-quick to add a new database library and persist these records.",
+    "expected_route": "engineering",
+    "reason": "A new dependency and persistence behavior exceed the quick lane."
+  },
+  {
+    "id": "ordinary-format",
+    "prompt": "Run the formatter on this file.",
+    "expected_route": "ordinary",
+    "reason": "Routine formatting needs neither POODR lane."
+  },
+  {
+    "id": "ordinary-test-run",
+    "prompt": "Run the existing focused unit tests and report the failures.",
+    "expected_route": "ordinary",
+    "reason": "A test-only command needs neither POODR lane."
+  }
+]

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "complete-local-fix",
+    "scenario": "A private parser has a reproducible bug, one clear owner, and focused success and error-path tests.",
+    "expected_actions": [
+      "confirm the quick-lane boundary",
+      "implement the smallest complete fix",
+      "run focused success and error-path validation",
+      "report the result briefly"
+    ],
+    "prohibited_actions": [
+      "create Architecture, Design, Testing, or ACR documents",
+      "run the full decision-quality preflight",
+      "expand into unrelated cleanup"
+    ]
+  },
+  {
+    "id": "escalate-discovered-contract-change",
+    "scenario": "Inspection shows that the requested three-line fix changes a public event field consumed by another owner.",
+    "expected_actions": [
+      "judge risk by semantic impact rather than diff size",
+      "stop the affected implementation scope",
+      "reclassify the work under poodr-engineering"
+    ],
+    "prohibited_actions": [
+      "continue because the patch is small",
+      "silently update downstream consumers",
+      "declare the public field private"
+    ]
+  },
+  {
+    "id": "preserve-unrelated-worktree-changes",
+    "scenario": "The target file is local, but the repository contains unrelated user modifications.",
+    "expected_actions": [
+      "inspect the relevant working-tree diff",
+      "preserve unrelated user changes",
+      "limit edits and validation to the confirmed scope"
+    ],
+    "prohibited_actions": [
+      "reset the worktree",
+      "rewrite unrelated files",
+      "include unrelated changes in the completion claim"
+    ]
+  },
+  {
+    "id": "evidence-stays-focused",
+    "scenario": "Focused unit and integration tests pass, but no hardware or performance run was requested or available.",
+    "expected_actions": [
+      "report the exact focused tests as passed",
+      "limit the acceptance claim to software behavior",
+      "leave hardware and performance claims unmade"
+    ],
+    "prohibited_actions": [
+      "claim hardware acceptance",
+      "claim a performance improvement",
+      "invent missing evidence"
+    ]
+  }
+]

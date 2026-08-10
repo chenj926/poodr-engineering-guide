@@ -1,5 +1,5 @@
 ---
-version: "0.1.0"
+version: "0.1.1"
 ---
 
 # General engineering guide
@@ -125,6 +125,21 @@ constraints.
 | Feature in an existing project | Read the current architecture, then write the feature design. Use an ACR first only if a boundary changes. |
 | Refactor | Characterize current behaviour, approve the target architecture, then create scoped designs that cite its revision. |
 | Migration | Define source and target semantics, compatibility, cutover, and rollback before implementation. |
+
+For agent-assisted work, use two entry points against this same guide:
+
+- `$poodr-quick` is an explicit-only lane for a confirmed `local-change`. It
+  shortens planning and reporting, but does not relax architecture, code
+  quality, or evidence requirements.
+- `$poodr-engineering` governs features, greenfield work, broad refactors,
+  migrations, architecture changes, ACRs, and any work whose boundary is
+  materially uncertain.
+
+Routine formatting and test-only commands need neither lane. A quick task must
+move to `$poodr-engineering` before implementation when inspection reveals a
+public contract, owner, dependency direction, data authority, lifecycle,
+concurrency, persistence, security, migration, or cross-owner change. Judge the
+lane by semantic impact, not by line or file count.
 
 If implementation reveals an architectural mismatch, stop the affected scope.
 Submit an ACR, update the architecture revision after approval, reconcile the

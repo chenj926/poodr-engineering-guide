@@ -1,6 +1,6 @@
 ---
 name: poodr-engineering
-description: Guide architecture-aware software work across greenfield projects, cross-boundary features, broad refactors, migrations, Architecture, Design, Testing, and ACR authoring, and changes to public contracts, ownership, dependency direction, lifecycle, or data authority. Use implicitly for these high-risk tasks or explicitly when asked to apply POODR governance. Do not use for isolated low-risk fixes, formatting, routine test runs, or implementation that stays inside an approved design.
+description: Guide architecture-aware software work across greenfield projects, cross-boundary features, broad refactors, migrations, Architecture, Design, Testing, and ACR authoring, and changes to public contracts, ownership, dependency direction, lifecycle, or data authority. Use implicitly for these high-risk tasks or explicitly when asked to apply POODR governance. Do not use for isolated low-risk fixes, formatting, routine test runs, or implementation that stays inside an approved design; use the explicit-only $poodr-quick skill for those local implementations.
 ---
 
 # POODR engineering
